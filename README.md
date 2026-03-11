@@ -93,7 +93,7 @@ Configs are in `config/experiments/`. Each YAML is self-contained with all param
 ### Run the full benchmark
 
 ```bash
-# Train all VQAE (vocab_size 32 → 512)
+# Train all VQAE (vocab_size 32 -> 512)
 scripts/train.sh config/experiments/vqgan_benchmark.yaml
 
 # Train all Transformers
@@ -157,11 +157,10 @@ scripts/inference.sh config/experiments/vqae_inference.yaml --run 128
 
 ### Reconstruction — Impact of codebook size
 
-### Reconstruction
-
 <p align="center">
     <img src="img_readme/recons.png" width="50%">
 </p>
+
 ### Generated Samples — Transformer
 
 | k=32 | k=64 |
