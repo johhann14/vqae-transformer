@@ -1,0 +1,12 @@
+{
+  "vocab_size": 512,
+  "block_size": 512,
+  "n_layer": 8,
+  "n_head": 8,
+  "embedding_dim": 256,
+  "embd_pdrop": 0.1,
+  "resid_pdrop": 0.1,
+  "attn_pdrop": 0.0,
+  "n_unmasked": 0,
+  "device": "cuda"
+}

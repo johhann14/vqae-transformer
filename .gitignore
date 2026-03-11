@@ -1,0 +1,34 @@
+# ===== DATA =====
+data/**
+!data/
+!data/**/
+!.gitkeep
+
+# ===== RUNS =====
+runs/**/artefacts/**
+!runs/**/artefacts/
+!runs/**/artefacts/.gitkeep
+
+runs/**/checkpoints/**
+!runs/**/checkpoints/
+!runs/**/checkpoints/.gitkeep
+# ===== VS Code =====
+.vscode/
+
+# ===== Python =====
+__pycache__/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== Environments =====
+.env
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# === WSL ===
+*:Zone.Identifier

@@ -1,0 +1,43 @@
+mode: transformer
+device: cuda
+output_dir: newsamples/
+nrow: 6
+max_imgs: 30
+
+data:
+  test:
+    dir_path: data/celeba
+    split: test
+    size: 3000
+    batch_size: 32
+    shuffle: true
+    num_workers: 4
+    pin_memory: true
+    persistent_workers: true
+
+runs:
+  - id: 32
+    vocab_size: 32
+    k: 5
+    transformer_path: runs/transformer_2026-01-11_16-19-24
+    vqgan_path: runs/vqgan_2026-01-11_01-32-25
+  - id: 64
+    vocab_size: 64
+    k: 10
+    transformer_path: runs/transformer_2026-01-12_01-55-20
+    vqgan_path: runs/vqgan_2026-01-11_03-48-54
+  - id: 128
+    vocab_size: 128
+    k: 20
+    transformer_path: runs/transformer_2026-01-12_07-09-30
+    vqgan_path: runs/vqgan_2026-01-11_06-05-57
+  - id: 256
+    vocab_size: 256
+    k: 40
+    transformer_path: runs/transformer_2026-01-12_12-22-42
+    vqgan_path: runs/vqgan_2026-01-11_08-22-34
+  - id: 512
+    vocab_size: 512
+    k: 60
+    transformer_path: runs/transformer_2026-01-09_22-26-47
+    vqgan_path: runs/vqgan_2026-01-08_17-14-14

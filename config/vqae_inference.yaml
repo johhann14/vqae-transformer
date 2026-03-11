@@ -1,0 +1,31 @@
+mode: vqae
+device: cuda
+output_dir: reconstruction/
+
+data:
+  test:
+    dir_path: data/celeba
+    split: test
+    size: 400
+    batch_size: 16
+    shuffle: true
+    num_workers: 0
+    pin_memory: false
+    persistent_workers: false
+
+runs:
+  - id: 32
+    vocab_size: 32
+    path: runs/vqgan_2026-01-11_01-32-25
+  - id: 64
+    vocab_size: 64
+    path: runs/vqgan_2026-01-11_03-48-54
+  - id: 128
+    vocab_size: 128
+    path: runs/vqgan_2026-01-11_06-05-57
+  - id: 256
+    vocab_size: 256
+    path: runs/vqgan_2026-01-11_08-22-34
+  - id: 512
+    vocab_size: 512
+    path: runs/vqgan_2026-01-11_10-39-35

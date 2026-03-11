@@ -1,0 +1,56 @@
+mode: transformer
+epochs: 100
+device: cuda
+
+model:
+  c1: 128
+  c2: 256
+  latent_dim: 256
+  beta: 0.01
+  lr_vq: 2.25e-4
+
+transformer:
+  block_size: 512
+  n_layer: 8
+  n_head: 8
+  n_unmasked: 0
+  lr: 6.0e-4
+  betas: [0.9, 0.95]
+  weight_decay: 0.01
+  embd_pdrop: 0.1
+  resid_pdrop: 0.1
+  attn_pdrop: 0.0
+
+data:
+  train:
+    dir_path: data/celeba
+    split: train
+    size: 30000
+    batch_size: 64
+    shuffle: true
+    num_workers: 4
+    pin_memory: true
+    persistent_workers: true
+  val:
+    dir_path: data/celeba
+    split: val
+    size: 3000
+    batch_size: 64
+    shuffle: true
+    num_workers: 4
+    pin_memory: true
+    persistent_workers: true
+
+runs:
+  - id: 64
+    vocab_size: 64
+    k: 16
+    vqgan_path: runs/vqgan_2026-01-11_03-48-54
+  - id: 128
+    vocab_size: 128
+    k: 30
+    vqgan_path: runs/vqgan_2026-01-11_06-05-57
+  - id: 256
+    vocab_size: 256
+    k: 50
+    vqgan_path: runs/vqgan_2026-01-11_08-22-34
